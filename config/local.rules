@@ -1,0 +1,2 @@
+alert icmp any any -> any any (msg:"ICMP Ping Detected"; itype:8; sid:1000001; rev:1;)
+alert tcp any any -> 192.168.118.3 any (msg:"LOCAL Possible TCP SYN Port Scan"; flags:S; flow:stateless; detection_filter: track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000002; rev:1;)
